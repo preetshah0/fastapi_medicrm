@@ -8,3 +8,16 @@ wheels/
 
 # Virtual environments
 .venv
+.env
+
+LEARNING.md
+
+fastapi-saas-starter-main.zip
+fastapi-saas-starter-main
+
+# IDE / Editor
+.vscode/
+
+# Media Uploads
+uploads/*
+!uploads/.gitkeep
