@@ -1,5 +1,6 @@
 from fastapi import HTTPException
 from fastapi import status
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.encoders import jsonable_encoder
 
@@ -71,4 +72,28 @@ def HTTP_403_RESPONSE(message="Forbidden", data=None):
             "message": message,
             "data": data,
         },
+    )
+
+
+async def http_exception_handler(request, exc: HTTPException):
+    """
+    Handle HTTP exceptions and return consistent API response format.
+    """
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=jsonable_encoder({
+            "success": False,
+            "message": exc.detail if isinstance(exc.detail, str) else "Request failed",
+            "data": None if isinstance(exc.detail, str) else exc.detail,
+        }),
+    )
+
+
+async def validation_exception_handler(request, exc: RequestValidationError):
+    """
+    Handle request validation errors and return consistent API response format.
+    """
+    return validation_error_response(
+        message="Validation failed",
+        data=exc.errors(),
     )

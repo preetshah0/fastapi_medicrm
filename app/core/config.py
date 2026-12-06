@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     APP_DEBUG: bool = True
     DATABASE_URL: str  # e.g., mysql+pymysql://user:pass@localhost/dbname
     SECRET_KEY: str
-    REFRESH_TOKEN_SECRET_KEY: str | None = None
+    REFRESH_TOKEN_SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
     REDIS_URL: str
